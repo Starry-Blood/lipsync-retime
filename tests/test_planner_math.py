@@ -204,6 +204,31 @@ class TestDirectorPlanner(unittest.TestCase):
         s2_v_tgt = s2_vocal["tgt_start_frame"] + (126 - s2_vocal["src_start_frame"])
         self.assertEqual(s2_v_tgt, 118)
 
+    def test_contiguous_zero_gap_shots_emit_zero_warnings(self):
+        # Regression test for already-synced 25fps videos where G == 0, T == 0, L == 0
+        shots = [
+            {
+                "shot_index": 0, "start_frame": 0, "end_frame": 100,
+                "start_s": 0.0, "end_s": 4.0,
+                "vocal_start_s": 0.0, "vocal_end_s": 4.0,
+                "vocal_start_frame": 0, "vocal_end_frame": 100,
+                "mode": "constant", "lag_s": 0.0, "confidence": 0.99,
+                "knots": [[0.0, 0.0], [4.0, 4.0]],
+            },
+            {
+                "shot_index": 1, "start_frame": 100, "end_frame": 200,
+                "start_s": 4.0, "end_s": 8.0,
+                "vocal_start_s": 4.0, "vocal_end_s": 8.0,
+                "vocal_start_frame": 100, "vocal_end_frame": 200,
+                "mode": "constant", "lag_s": 0.0, "confidence": 0.99,
+                "knots": [[4.0, 4.0], [8.0, 8.0]],
+            },
+        ]
+        an = _mock_analysis(fps=25.0, total_frames=200, tgt_audio_dur=8.0, shots=shots)
+        plan = build_retiming_plan(an, tail_mode="keep")
+        self.assertEqual(plan["warnings"], [])
+        self.assertEqual(plan["summary"]["expected_cut_frames"], [100])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -249,7 +249,7 @@ def build_retiming_plan(
             m_tail = evaluate_segment_motion(mean_mads, peak_mads, tail_sf0, tail_sf1) if T > 0 else None
             m_lead = evaluate_segment_motion(mean_mads, peak_mads, lead_sf0, lead_sf1) if L > 0 else None
 
-            if G <= 0:
+            if G < 0:
                 # Outgoing shot's detected vocal tail slightly overlaps incoming shot's target start:
                 # NEVER push downstream shots out of lip-sync; instead cleanly trim back the overlapping
                 # trailing tail frames of the outgoing shot so incoming shot locks onto exact tvf0!
