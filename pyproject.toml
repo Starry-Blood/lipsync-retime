@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lipsync-retime"
+version = "0.1.0"
+description = "Shot-aware, non-destructive audio-driven video retiming for lip-sync alignment (AI MV / dubbing audio replacement)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Archer", email = "nickzero@126.com"}
+]
+keywords = ["lipsync", "video-retiming", "ffmpeg", "audio-alignment", "dtw", "ai-video", "seedance"]
+dependencies = [
+    "imageio-ffmpeg>=0.4.9",
+]
+
+[project.scripts]
+lipsync-retime = "lipsync_retime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lipsync_retime*"]
